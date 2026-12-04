@@ -1,0 +1,32 @@
+// ============================================================================
+//  File   : tangnano9k.cst
+//  Board  : Sipeed Tang Nano 9K  (GW1NR-LV9QN88PC6/I5)
+//  Project: Smart Environmental Monitor
+//
+//  Bank note
+//  ---------
+//  Bank 3 of this device is fixed at 1.8 V by the embedded PSRAM block, so
+//  pins of Bank 3 (the LEDs and the buttons) must be declared without
+//  IO_TYPE.  Pins 25 and 26 belong to Bank 2, whose VCCIO is 3.3 V, that is
+//  the voltage the OLED and the AHT20 module need.
+// ============================================================================
+
+// 27 MHz on-board oscillator (3.3 V bank)
+IO_LOC  "clk" 52;
+IO_PORT "clk" IO_TYPE=LVCMOS33 PULL_MODE=UP;
+
+// User button S1, active low reset (Bank 3, 1.8 V -> no IO_TYPE)
+IO_LOC  "rst_n" 4;
+IO_PORT "rst_n" PULL_MODE=UP;
+
+// I2C clock, pin 25 = IOB8A, Bank 2, 3.3 V
+IO_LOC  "scl" 25;
+IO_PORT "scl" IO_TYPE=LVCMOS33 PULL_MODE=UP DRIVE=8 OPEN_DRAIN=ON;
+
+// I2C data, pin 26 = IOB8B, Bank 2, 3.3 V
+IO_LOC  "sda" 26;
+IO_PORT "sda" IO_TYPE=LVCMOS33 PULL_MODE=UP DRIVE=8 OPEN_DRAIN=ON;
+
+// Heartbeat LED0, active low (Bank 3, 1.8 V -> no IO_TYPE)
+IO_LOC  "led" 10;
+IO_PORT "led" DRIVE=8;

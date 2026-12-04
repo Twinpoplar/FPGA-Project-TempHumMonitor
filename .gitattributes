@@ -1,0 +1,8 @@
+# This project is Verilog.  Keep GitHub's language bar honest:
+# a .fs file is F# source code for GitHub, but here it is a Gowin bitstream.
+*.v    linguist-language=Verilog
+*.fs   binary linguist-detectable=false
+*.vg   linguist-detectable=false
+*.bin  binary
+*.binx binary
+*.db   binary
